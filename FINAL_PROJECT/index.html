@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In / Sign Up with Product Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sign Up Page -->
+        <section id="signupPage" class="page active">
+            <h1>Sign Up</h1>
+            <form id="signupForm">
+                <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                <input type="password" id="signupPassword" placeholder="Create a password" required>
+                <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                <button type="submit">Create Account</button>
+                <div id="signupError" class="error"></div>
+                <div id="signupSuccess" class="success"></div>
+            </form>
+            <p style="text-align: center; margin-top: 25px; font-size: 16px;">
+                Already have an account? <a href="#" class="nav-link" onclick="showPage('signinPage'); return false;">Sign In Here</a>
+            </p>
+        </section>
+
+        <!-- Sign In Page -->
+        <section id="signinPage" class="page">
+            <h1>Sign In</h1>
+            <form id="signinForm">
+                <input type="email" id="signinEmail" placeholder="Enter your email" required>
+                <input type="password" id="signinPassword" placeholder="Enter your password" required>
+                <button type="submit">Sign In</button>
+                <div id="signinError" class="error"></div>
+            </form>
+            <p style="text-align: center; margin-top: 25px; font-size: 16px;">
+                Don't have an account? <a href="#" class="nav-link" onclick="showPage('signupPage'); return false;">Sign Up Here</a>
+            </p>
+        </section>
+
+        <!-- Product Store Page -->
+        <section id="productsPage" class="page">
+            <header class="page-header" role="banner">
+                <div class="header-left">
+                    <span class="welcome-greeting" id="welcomeGreeting">Welcome, User</span>
+                    <h1>Product Store</h1>
+                </div>
+                <nav class="nav-controls" role="navigation" aria-label="User controls">
+                    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" role="switch">
+                        <span class="toggle-icon">🌙</span>
+                        <span class="toggle-text">Dark Mode</span>
+                    </button>
+                    <div class="logout-wrapper">
+                        <button class="logout-btn" onclick="logout()" aria-label="Logout and return to sign in">
+                            <span class="user-avatar" id="userAvatar"></span>
+                            <span class="logout-icon">🚪</span>
+                            <span class="logout-text">Logout</span>
+                        </button>
+                    </div>
+                    <button class="view-cart-btn" onclick="viewCart()" aria-label="View Cart">
+                        🛒 View Cart
+                    </button>
+                </nav>
+            </header>
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="categoryFilter">Category</label>
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="priceFilter">Max Price</label>
+                    <select id="priceFilter">
+                        <option value="">No Limit</option>
+                        <option value="50">$50</option>
+                        <option value="100">$100</option>
+                        <option value="200">$200</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="searchInput">Search Products</label>
+                    <input type="text" id="searchInput" placeholder="Search by name...">
+                </div>
+            </div>
+            <div id="loading">Loading products...</div>
+            <div id="productsGrid" class="products-grid"></div>
+        </section>
+
+        <!-- Cart Page -->
+        <section id="cartPage" class="page">
+            <h1>Your Cart</h1>
+            <div id="cartItems"></div>
+            <div id="cartTotal"></div>
+            <button onclick="placeOrder()">Place Order</button>
+            <button onclick="showPage('productsPage')">Continue Shopping</button>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
